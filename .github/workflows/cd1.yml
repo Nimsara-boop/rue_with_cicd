@@ -1,0 +1,14 @@
+name: Run the script file to create an EC2 instance and run the application inside it
+on: 
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+deploy:
+  runs-on: ubuntu-latest
+  steps:
+     -name: Create the EC2 and run the application inside it
+     -run : bash ./awsdeploy.sh
+  
+EOF
