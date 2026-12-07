@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [ main, master ]
 
-deploy:
+jobs:
   runs-on: ubuntu-latest
   steps:
      -name: Run the Ansible script to deploy to deployment server.

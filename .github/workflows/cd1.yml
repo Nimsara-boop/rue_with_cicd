@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [ main, master ]
 
-deploy:
+jobs:
   runs-on: ubuntu-latest
   steps:
      -name: Create the EC2 and run the application inside it
