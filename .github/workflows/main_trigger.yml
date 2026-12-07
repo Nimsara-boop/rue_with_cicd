@@ -6,16 +6,17 @@ on:
       - main
 
 jobs:
-  name: Main trigger run
-  runs-on: ubuntu-latest
   ci:
-    uses: Nimsara-boop/rue_with_cicd/ .github/workflows/ci.yml
+    uses: ./.github/workflows/ci.yml
+
   cd1:
-    uses: Nimsara-boop/rue-with_cicd/ .github/workflows/cd1.yml
+    needs: ci
+    uses: ./.github/workflows/cd1.yml
+
   playwright:
-    uses: Nimsara-boop/rue_with_cicd/ .github/workflows/test-playwright.yml
+    needs: cd1
+    uses: ./.github/workflows/test-playwright.yml
+
   cd2:
-    uses: Nimsara-boop/rue-with_cicd/ .github/workflows/cd2.yml
-  
-
-
+    needs: playwright
+    uses: ./.github/workflows/cd2.yml

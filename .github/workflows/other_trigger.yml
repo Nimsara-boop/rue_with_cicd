@@ -6,9 +6,9 @@ on:
       - main
 
 jobs:
-  name: Main trigger run
-  runs-on: ubuntu-latest
   ci:
-    uses: Nimsara-boop/rue_with_cicd/ .github/workflows/ci.yml
+    uses: ./.github/workflows/ci.yml
+
   playwright:
-    uses: Nimsara-boop/rue_with_cicd/ .github/workflows/test-playwright.yml
+    needs: cd1
+    uses: ./.github/workflows/test-playwright.yml
