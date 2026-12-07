@@ -11,4 +11,3 @@ deploy:
      -name: Run the Ansible script to deploy to deployment server.
      -run : ansible-playbook -i inventory/static_inventory.py statplaybook.yml
  
-EOF
