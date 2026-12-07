@@ -1,13 +1,13 @@
 name: Run the script file to deploy the tested application to the deployment server, with Ansible.
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_call:
 
 jobs:
-  runs-on: ubuntu-latest
-  steps:
-     -name: Run the Ansible script to deploy to deployment server.
-     -run : ansible-playbook -i inventory/static_inventory.py statplaybook.yml
- 
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@v4
+
+      - name: Run the Ansible script to deploy to deployment server.
+        run: ansible-playbook -i inventory/static_inventory.py statplaybook.yml
