@@ -6,6 +6,8 @@ on:
       - main
 
 jobs:
+  name: Main trigger run
+  runs-on: ubuntu-latest
   ci:
     uses: Nimsara-boop/rue_with_cicd/ .github/workflows/ci.yml
   cd1:
