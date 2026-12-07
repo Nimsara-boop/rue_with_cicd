@@ -11,4 +11,3 @@ deploy:
      -name: Create the EC2 and run the application inside it
      -run : bash ./awsdeploy.sh
   
-EOF
