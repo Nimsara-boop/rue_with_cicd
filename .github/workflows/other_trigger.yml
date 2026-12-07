@@ -1,0 +1,12 @@
+name: Call ci and test-playwright
+
+on:
+  pull_request:
+    branches-ignore:
+      - main
+
+jobs:
+  ci:
+    uses: Nimsara-boop/rue_with_cicd/ .github/workflows/ci.yml
+  playwright:
+    uses: Nimsara-boop/rue_with_cicd/ .github/workflows/test-playwright.yml
