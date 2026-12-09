@@ -1,4 +1,4 @@
-name: Call ci and test-playwright for minor pushes
+name: Call ci and test-playwright for minor pushes on the feature branch
 
 on:
   pull_request:
