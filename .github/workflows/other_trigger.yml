@@ -1,4 +1,4 @@
-name: Call ci and test-playwright
+name: Call ci and test-playwright for minor pushes
 
 on:
   pull_request:
