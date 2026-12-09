@@ -2,7 +2,7 @@ name: Call ci, cd1, test-playwright and cd2 workflow on main push
 
 
 on:
-  pull_request:
+  push:
     branches:
       - main
 
