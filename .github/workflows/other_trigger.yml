@@ -1,7 +1,7 @@
-name: Call ci and test-playwright for minor pushes on the feature branch
+name: Call ci and test-playwright for minor pushes
 
 on:
-  pull_request:
+  push:
     branches-ignore:
       - main
 
