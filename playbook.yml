@@ -1,0 +1,44 @@
+---
+- name: Move the app content in and run the playwright file 
+  hosts: web_servers
+  become: true
+
+  tasks:
+  
+    - name: Make sure that SSH connection is present
+      ansible.builtin.wait_for_connection:
+      delay: 30
+      timeout: 300  
+      
+            
+    - name: Add the NodeSource repo for Node 22
+      ansible.builtin.shell:
+        cmd: curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+        creates: /etc/apt/sources.list.d/nodesource.list
+
+    - name: Install Node.js (includes npm)
+      ansible.builtin.apt:
+        name: nodejs
+        state: present
+        update_cache: true
+
+  
+    - name: Create the code destination folder
+      ansible.builtin.file:
+        path: /var/myapp2
+        state: directory
+
+    - name: Copy the source code archives and unarchive them 
+      ansible.builtin.unarchive:
+        src: /tmp/app.tar.gz
+        dest: /var/myapp2
+        
+    - name: Run the script file.
+      ansible.builtin.shell:
+        cmd: bash ./scriptplay.sh
+        chdir: /var/myapp2/
+
+    - name: Destroy the Tofu resource
+      ansible.builtin.shell:
+        cmd: tofu destroy
+        chdir: /var/myapp2
