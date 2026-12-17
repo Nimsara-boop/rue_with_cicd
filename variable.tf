@@ -1,4 +1,3 @@
-variable "key-path" {
-  type    = object
-  default = {{ secrets.KEY }}
+variable "public_key" {
+  type    = string
 }
