@@ -17,6 +17,7 @@ jobs:
   playwright:
     needs: cd1
     uses: ./.github/workflows/test-playwright.yml
+    secrets: inherit
 
   cd2:
     needs: playwright
