@@ -13,6 +13,7 @@ jobs:
   cd1:
     needs: ci
     uses: ./.github/workflows/cd1.yml
+    secrets: inherit
 
   playwright:
     needs: cd1
